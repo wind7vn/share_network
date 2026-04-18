@@ -42,7 +42,7 @@ func main() {
 	}
 	defer db.Close()
 	
-	// Xoá trạng thái ảo (online do crash cũ)
+	// Clear ghost states (leftover online statuses from previous crashes)
 	db.MarkAllOffline()
 
 	serverPrivKeyFile := os.Getenv("SERVER_PRIV_KEY")
@@ -114,7 +114,7 @@ func main() {
 	hub := server.NewHub(db, serverPrivKey, clientPubKey)
 	go hub.Run()
 
-	// Job in ra danh sách agent đang live mỗi 15p
+	// Background job to log active agents every 15 minutes
 	go func() {
 		ticker := time.NewTicker(15 * time.Minute)
 		defer ticker.Stop()

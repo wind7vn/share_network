@@ -23,18 +23,18 @@ build-embedded:
 	./scripts/build_embedded.sh
 
 package: build-server build-client build-embedded
-	@echo "Đang đóng gói Server..."
+	@echo "Packaging Server..."
 	mkdir -p dist/server/keys
 	cp bin/server-* dist/server/
 	cp deploy/server/.env.example dist/server/.env
 	
-	@echo "Đang đóng gói Client..."
+	@echo "Packaging Client..."
 	mkdir -p dist/client
 	cp bin/client-* dist/client/
 	cp deploy/client/.env.example dist/client/.env
 
 	@echo "======================================"
-	@echo "Đã đóng gói xong vào thư mục /dist/"
+	@echo "Packaging completed in /dist/ directory."
 	@echo "======================================"
-	@echo "=> Thư mục dist/server: Chứa server và cấu hình. (Lần đầu chạy Standard Build sẽ tự sinh 4 file .pem)"
-	@echo "=> Thư mục dist/client: Chứa client. (Cần copy client_private.pem và server_public.pem từ server qua, NẾU KHÔNG DÙNG BẢN EMBEDDED)"
+	@echo "=> dist/server: Contains the server and configs. (The first Standard Build will generate 4 .pem files automatically)"
+	@echo "=> dist/client: Contains the client. (You must copy client_private.pem and server_public.pem from the server, IF NOT USING EMBEDDED BUILD)"
